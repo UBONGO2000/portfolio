@@ -38,6 +38,7 @@ export default function ProjectClient({ project, projectId }) {
   const description = project.fullDescription?.[language] || shortDescription;
   const features = project.features?.[language] || [];
   const challenge = project.challenges?.[language] || '';
+  const metrics = project.metrics?.[language] || project.metrics?.fr || [];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -83,6 +84,25 @@ export default function ProjectClient({ project, projectId }) {
             <h1 className="text-4xl md:text-5xl font-Ovo font-bold mb-4">{project.title}</h1>
             <p className="text-gray-600 dark:text-gray-300 text-lg">{shortDescription}</p>
           </motion.div>
+
+          {/* Key Metrics */}
+          {metrics.length > 0 && (
+            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              {metrics.map((metric, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-4 text-center"
+                >
+                  <p className="text-2xl md:text-3xl font-Ovo font-bold text-blue-600 dark:text-blue-400">
+                    {metric.value}
+                  </p>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">
+                    {metric.label}
+                  </p>
+                </div>
+              ))}
+            </motion.div>
+          )}
 
           {/* Project Image */}
           <motion.div variants={itemVariants} className="relative w-full h-64 md:h-96 rounded-lg overflow-hidden shadow-lg mb-8">

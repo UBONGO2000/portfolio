@@ -2,48 +2,58 @@
   "id": "bookingroom",
   "title": "BookingRoom",
   "description": {
-    "fr": "Application de réservation de salles avec Spring Boot : sécurité, API REST, PostgreSQL, tests automatisés et CI/CD Docker vers Render.",
-    "en": "Room booking application with Spring Boot: security, REST API, PostgreSQL, automated tests and Docker-based CI/CD to Render."
+    "fr": "Application de réservation de salles sécurisée avec Spring Boot : rôles USER/ADMIN, anti double réservation et CI/CD vers Render.",
+    "en": "Secure room booking application built with Spring Boot: USER/ADMIN roles, double-booking protection and CI/CD to Render."
   },
   "image": "/bookingroom.jpg",
   "github": "https://github.com/UBONGO2000/BookingRoom/",
   "demo": "https://bookingroom-db.onrender.com",
-  "technologies": ["Java 21", "Spring Boot", "Spring Security", "Spring Data JPA", "Thymeleaf", "PostgreSQL", "Flyway", "Docker", "Docker Compose", "GitHub Actions", "Render", "JUnit 5", "Mockito", "OpenAPI"],
+  "technologies": ["Java 21", "Spring Boot 3.5", "Spring Security", "Spring Data JPA", "Thymeleaf", "PostgreSQL", "Flyway", "Docker", "GitHub Actions", "JUnit 5", "Mockito", "JaCoCo"],
   "fullDescription": {
-    "fr": "BookingRoom est une application de réservation de salles développée avec Spring Boot. Au-delà du CRUD, le projet couvre toute la chaîne d'une application serveur : authentification par session avec rôles USER/ADMIN, durcissement des en-têtes HTTP et anti brute-force, API REST documentée, recherches paginées exécutées en base, schéma versionné avec Flyway, et une suite de 124 tests avec seuils de couverture bloquants. Le déploiement est automatisé par GitHub Actions : le build et les tests valident chaque commit, puis Render ne déploie qu'en cas de succès, avec une vérification que le commit attendu est réellement en ligne.",
-    "en": "BookingRoom is a room booking application built with Spring Boot. Beyond CRUD, it covers the whole server-side chain: session-based authentication with USER/ADMIN roles, hardened HTTP headers and brute-force protection, a documented REST API, paginated database-side search, a Flyway-versioned schema, and a suite of 124 tests with enforcing coverage thresholds. Deployment is automated with GitHub Actions: every commit is built and tested, Render deploys only on success, and the pipeline verifies that the expected commit is actually live."
+    "fr": "BookingRoom est une application de réservation de salles développée avec Java 21 et Spring Boot 3.5. Au-delà du CRUD, le projet couvre toute la chaîne d'une application serveur : authentification par session avec rôles USER/ADMIN, CSRF, en-têtes CSP/HSTS, protection anti brute-force, schéma versionné avec Flyway et API REST documentée. La création de réservation est sécurisée par un verrou pessimiste (PESSIMISTIC_WRITE) pour empêcher la double réservation, et la protection contre l'IDOR est vérifiée par des tests dédiés. Le déploiement est automatisé par GitHub Actions : build, 124 tests et seuils JaCoCo bloquants, puis déploiement Render uniquement en cas de succès, avec vérification du commit réellement en ligne.",
+    "en": "BookingRoom is a room booking application built with Java 21 and Spring Boot 3.5. Beyond CRUD, it covers the whole server-side chain: session-based authentication with USER/ADMIN roles, CSRF, CSP/HSTS headers, brute-force protection, a Flyway-versioned schema and a documented REST API. Booking creation is protected by a pessimistic lock (PESSIMISTIC_WRITE) to prevent double bookings, and IDOR protection is verified by dedicated tests. Deployment is automated with GitHub Actions: build, 124 tests and enforcing JaCoCo thresholds, then Render deploys only on success and the pipeline verifies the commit actually live."
   },
   "features": {
     "fr": [
       "Authentification par session et rôles USER/ADMIN, CSRF, cookies HttpOnly/SameSite et en-têtes CSP/HSTS",
       "Protection anti brute-force : verrouillage de compte et limitation du débit par IP",
-      "CRUD des salles côté admin (équipements, activation/désactivation) et parcours de réservation côté utilisateur",
+      "CRUD des salles côté admin et parcours de réservation complet côté utilisateur",
       "Recherche paginée exécutée en base (nom, capacité, équipements) avec conservation des filtres",
-      "Détection des conflits de créneau (transaction et verrou) et annulation logique (statut CANCELLED)",
-      "API REST basée session : DTO, statuts HTTP, CORS configurable et spécification OpenAPI en JSON",
-      "Validation serveur (Bean Validation, messages FR) et erreurs 404/403 propres, sans fuite de données",
+      "Détection des conflits de créneau par transaction et verrou pessimiste, annulation logique (CANCELLED)",
+      "Protection contre l'IDOR : un utilisateur ne peut pas annuler la réservation d'un autre",
+      "124 tests (JUnit 5, Mockito, MockMvc), 89,2 % de couverture JaCoCo avec seuils bloquants",
       "Schéma versionné avec Flyway (ddl-auto=validate) et profils dev, demo, prod et test",
-      "Image Docker multi-étapes exécutée sans root, healthcheck et docker compose (application + PostgreSQL)",
-      "CI/CD GitHub Actions : build, 124 tests, seuils JaCoCo, déploiement Render conditionné et smoke test du commit déployé",
-      "Logs JSON en production et endpoints Actuator (health, info) pour le monitoring"
+      "Image Docker multi-stage non-root, healthcheck et docker compose (application + PostgreSQL)",
+      "CI/CD GitHub Actions : déploiement Render conditionné et smoke test du commit déployé via /actuator/info"
     ],
     "en": [
       "Session-based authentication with USER/ADMIN roles, CSRF, HttpOnly/SameSite cookies and CSP/HSTS headers",
       "Brute-force protection: account lockout and per-IP rate limiting",
-      "Admin CRUD for rooms (equipment, enable/disable) and the full user booking flow",
+      "Admin room CRUD and the full user booking flow",
       "Paginated database-side search (name, capacity, equipment) with filter persistence",
-      "Time-slot conflict detection (transaction and lock) and soft cancellation (CANCELLED status)",
-      "Session-based REST API: DTOs, HTTP statuses, configurable CORS and a JSON OpenAPI specification",
-      "Server-side validation (Bean Validation, French messages) and clean 404/403 errors without data leaks",
+      "Time-slot conflict detection with a transaction and a pessimistic lock, plus soft cancellation (CANCELLED)",
+      "IDOR protection: a user cannot cancel someone else's booking",
+      "124 tests (JUnit 5, Mockito, MockMvc), 89.2% JaCoCo coverage with enforcing thresholds",
       "Flyway-versioned schema (ddl-auto=validate) and dev, demo, prod and test profiles",
-      "Multi-stage Docker image running as non-root, with healthcheck and docker compose (app + PostgreSQL)",
-      "GitHub Actions CI/CD: build, 124 tests, JaCoCo thresholds, gated Render deployment and a smoke test of the deployed commit",
-      "JSON logs in production and Actuator endpoints (health, info) for monitoring"
+      "Multi-stage non-root Docker image, healthcheck and docker compose (application + PostgreSQL)",
+      "GitHub Actions CI/CD: gated Render deployment and a smoke test of the deployed commit via /actuator/info"
     ]
   },
   "challenges": {
-    "fr": "La sécurité a été le fil rouge : Spring Security avec sessions et CSRF, protection contre l'IDOR sur les réservations, en-têtes CSP stricts (qui m'ont obligé à renoncer à Swagger UI), verrouillage après échecs de connexion. Côté données, j'ai dû corriger des requêtes N+1, déplacer la recherche et la pagination en base avec des Specifications, et sécuriser la création de réservation face aux accès concurrents via une transaction et un verrou. Enfin, la mise en place du CI/CD m'a fait comprendre qu'un déploiement doit être prouvé : le pipeline compare le SHA du commit attendu à celui exposé par /actuator/info, plutôt que de se fier à un simple code HTTP 200.",
-    "en": "Security was the common thread: Spring Security with sessions and CSRF, IDOR protection on bookings, strict CSP headers (which forced me to drop Swagger UI), and lockout after repeated login failures. On the data side, I had to fix N+1 queries, move search and pagination into the database with Specifications, and secure booking creation against concurrent access using a transaction and a lock. Finally, setting up CI/CD taught me that a deployment must be proven: the pipeline compares the expected commit SHA with the one exposed by /actuator/info instead of trusting a plain HTTP 200."
+    "fr": "La sécurité a été le fil rouge : Spring Security avec sessions et CSRF, protection contre l'IDOR sur les réservations, en-têtes CSP stricts (qui m'ont obligé à renoncer à Swagger UI), verrouillage après échecs de connexion. Côté données, j'ai corrigé des requêtes N+1, déplacé la recherche et la pagination en base avec des Specifications, et sécurisé la création de réservation face aux accès concurrents via une transaction et un verrou pessimiste. Enfin, la mise en place du CI/CD m'a fait comprendre qu'un déploiement doit être prouvé : le pipeline compare le SHA du commit attendu à celui exposé par /actuator/info, plutôt que de se fier à un simple HTTP 200.",
+    "en": "Security was the common thread: Spring Security with sessions and CSRF, IDOR protection on bookings, strict CSP headers (which forced me to drop Swagger UI), and account lockout after repeated login failures. On the data side, I fixed N+1 queries, moved search and pagination into the database with Specifications, and secured booking creation against concurrent access using a transaction and a pessimistic lock. Finally, setting up CI/CD taught me that a deployment must be proven: the pipeline compares the expected commit SHA with the one exposed by /actuator/info instead of trusting a plain HTTP 200."
+  },
+  "metrics": {
+    "fr": [
+      { "value": "124", "label": "tests automatisés" },
+      { "value": "89,2 %", "label": "couverture JaCoCo" },
+      { "value": "25", "label": "classes de tests" }
+    ],
+    "en": [
+      { "value": "124", "label": "automated tests" },
+      { "value": "89.2%", "label": "JaCoCo coverage" },
+      { "value": "25", "label": "test classes" }
+    ]
   },
   "tier": "primary",
   "order": 2,

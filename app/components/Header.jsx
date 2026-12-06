@@ -46,7 +46,7 @@ const Header = () => {
     <>
       <motion.div 
         id='top' 
-        className='w-11/12 max-w-3xl text-center mx-auto h-screen flex flex-col items-center justify-center gap-4'
+        className='w-11/12 max-w-3xl text-center mx-auto min-h-screen flex flex-col items-center justify-center gap-4 py-24'
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -65,7 +65,7 @@ const Header = () => {
         {/* Greeting */}
         <motion.h3 
           variants={itemVariants}
-          className='flex items-end gap-2 text-xl md:text-2xl mb-3 font-Ovo'
+          className='flex flex-wrap items-center justify-center gap-2 text-lg sm:text-xl md:text-2xl mb-3 font-Ovo'
         >
           {t.header.greeting} <MdWavingHand/>
         </motion.h3>
@@ -81,7 +81,7 @@ const Header = () => {
         {/* Description */}
         <motion.div
           variants={itemVariants}
-          className='max-w-2xl mx-auto my-4 font-Ovo text-xl'
+          className='max-w-2xl mx-auto my-4 font-Ovo text-base sm:text-lg md:text-xl leading-relaxed'
           dangerouslySetInnerHTML={{ __html: t.header.description }}
         />
 

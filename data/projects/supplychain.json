@@ -2,42 +2,58 @@
   "id": "supplychain",
   "title": "Supplychain",
   "description": {
-    "fr": "API REST complète pour la gestion de la chaîne d'approvisionnement",
-    "en": "Complete REST API for supply chain management."
+    "fr": "API REST de gestion des stocks et des commandes : JWT, RBAC 4 rôles, réservation atomique du stock et CI/CD.",
+    "en": "REST API for inventory and order management: JWT, four-level RBAC, atomic stock reservation and CI/CD."
   },
   "image": "/supplychain.jpg",
   "github": "https://github.com/UBONGO2000/SupplyChain",
   "demo": "https://supplychain-39y0.onrender.com/docs",
-  "technologies": ["Python", "FastAPI", "MySQL", "SQLAlchemy", "JWT"],
+  "technologies": ["Python 3.11", "FastAPI", "SQLAlchemy", "MySQL", "Alembic", "JWT", "Pytest", "Docker", "GitHub Actions"],
   "fullDescription": {
-    "fr": "API REST complète pour la gestion de la chaîne d'approvisionnement. Construite avec FastAPI et SQLAlchemy, elle offre un système CRUD complet pour les entrepôts, fournisseurs, produits, stocks, expéditions et commandes. L'application intègre une authentification JWT avec un contrôle d'accès basé sur les rôles (Admin, Manager, Staff, Viewer), une gestion automatique des réservations de stock lors des commandes, et un module d'analytiques avec des requêtes SQL complexes (agrégations, JOINs, sous-requêtes). Déployée sur Render avec support CORS pour un frontend Vercel.",
-    "en": "Comprehensive REST API for supply chain management. Built with FastAPI and SQLAlchemy, it provides full CRUD operations for warehouses, suppliers, products, inventory, shipments, and orders. The application features JWT authentication with role-based access control (Admin, Manager, Staff, Viewer), automatic inventory reservation during order creation, and an analytics module with complex SQL queries (aggregations, JOINs, subqueries). Deployed on Render with CORS support for a Vercel frontend."
+    "fr": "SupplyChain est une API REST de gestion de chaîne d'approvisionnement construite avec FastAPI, SQLAlchemy 2 et MySQL. Elle couvre les entrepôts, fournisseurs, produits, stocks, commandes et expéditions, avec une authentification JWT et un contrôle d'accès à 4 rôles (Admin, Manager, Staff, Viewer). Le cœur métier est défendu côté serveur : le prix est imposé par l'API, la réservation de stock est atomique (SELECT ... FOR UPDATE) et les commandes suivent un cycle de statuts explicite (PENDING → PROCESSING → SHIPPED → DELIVERED, CANCELLED). Les migrations sont gérées avec Alembic, et la CI valide le lint, les 104 tests, la couverture et les scans de sécurité avant tout déploiement sur Render.",
+    "en": "SupplyChain is a supply chain management REST API built with FastAPI, SQLAlchemy 2 and MySQL. It covers warehouses, suppliers, products, inventory, orders and shipments, with JWT authentication and four-level role-based access control (Admin, Manager, Staff, Viewer). The business core is enforced server-side: prices are set by the API, stock reservation is atomic (SELECT ... FOR UPDATE), and orders follow an explicit status workflow (PENDING → PROCESSING → SHIPPED → DELIVERED, CANCELLED). Migrations are managed with Alembic, and CI validates linting, 104 tests, coverage and security scans before any deployment to Render."
   },
   "features": {
     "fr": [
-      "CRUD complet pour entrepôts, fournisseurs, produits, stocks, expéditions et commandes",
-      "Authentification JWT avec contrôle d'accès basé sur les rôles (Admin, Manager, Staff, Viewer)",
-      "Gestion des stocks avec réservation automatique lors de la création de commandes",
-      "Module d'analytiques : résumé des ventes, alertes stock faible, top produits, performance fournisseurs",
-      "Pagination standardisée et filtrage avancé sur tous les endpoints",
-      "Validation des entrées avec Pydantic et documentation API auto-générée (Swagger UI + ReDoc)",
-      "Pool de connexions MySQL avec SQLAlchemy et mode strict SQL pour l'intégrité des données",
-      "Utilisateurs par défaut créés automatiquement au premier démarrage"
+      "API REST : entrepôts, fournisseurs, produits, stocks, commandes et expéditions",
+      "Authentification JWT (HS256) et RBAC 4 rôles : Admin, Manager, Staff, Viewer",
+      "Prix imposé côté serveur : le prix envoyé par le client est ignoré",
+      "Réservation de stock atomique (SELECT ... FOR UPDATE) avec rejet 409 si le stock est insuffisant",
+      "Cycle de commande explicite : PENDING → PROCESSING → SHIPPED → DELIVERED, annulation avec libération du stock",
+      "Migrations Alembic et validation des entrées avec Pydantic",
+      "104 tests Pytest (86 % de couverture) sur une base SQLite en mémoire, isolée par test",
+      "CI/CD GitHub Actions : black, flake8, pytest, Codecov, Bandit et pip-audit",
+      "Gestion d'erreurs 409/503 et traçage des requêtes par X-Request-ID",
+      "Déploiement Docker sur Render avec un endpoint /health vérifiant la connexion à la base"
     ],
     "en": [
-      "Full CRUD for warehouses, suppliers, products, inventory, shipments, and orders",
-      "JWT authentication with role-based access control (Admin, Manager, Staff, Viewer)",
-      "Inventory management with automatic reservation during order creation",
-      "Analytics module: sales summary, low stock alerts, top products, supplier performance",
-      "Standardized pagination and advanced filtering on all endpoints",
-      "Input validation with Pydantic and auto-generated API documentation (Swagger UI + ReDoc)",
-      "MySQL connection pooling with SQLAlchemy and strict SQL mode for data integrity",
-      "Default users automatically created on first startup"
+      "REST API: warehouses, suppliers, products, inventory, orders and shipments",
+      "JWT authentication (HS256) and four-level RBAC: Admin, Manager, Staff, Viewer",
+      "Server-enforced pricing: the price sent by the client is ignored",
+      "Atomic stock reservation (SELECT ... FOR UPDATE) with a 409 response when stock is insufficient",
+      "Explicit order lifecycle: PENDING → PROCESSING → SHIPPED → DELIVERED, with cancellation releasing reserved stock",
+      "Alembic migrations and Pydantic input validation",
+      "104 Pytest tests (86% coverage) on an in-memory SQLite database, isolated per test",
+      "GitHub Actions CI/CD: black, flake8, pytest, Codecov, Bandit and pip-audit",
+      "409/503 error handling and request tracing with X-Request-ID",
+      "Docker-based Render deployment with a /health endpoint checking the database connection"
     ]
   },
   "challenges": {
-    "fr": "Concevoir un système de réservation de stock atomique lors de la création de commandes, en garantissant l'intégrité des données sans verrouillage excessif de la base. Structurer des requêtes SQL complexes avec SQLAlchemy pour les analytiques (agrégations multi-tables, sous-requêtes de réapprovisionnement). Implémenter un contrôle d'accès granulaire à 4 niveaux sans alourdir la logique métier, et gérer la configuration CORS pour supporter à la fois le développement local et le déploiement multi-origine (Render + Vercel).",
-    "en": "Designing an atomic inventory reservation system during order creation that ensures data integrity without excessive database locking. Structuring complex SQL queries with SQLAlchemy for analytics (multi-table aggregations, reorder subqueries). Implementing granular 4-level access control without bloating business logic, and managing CORS configuration to support both local development and multi-origin deployment (Render + Vercel)."
+    "fr": "Le vrai défi a été le cœur métier : garantir qu'une commande ne survend jamais le stock. La solution repose sur une transaction et un verrou de ligne (SELECT ... FOR UPDATE) avec un ordre de verrouillage déterministe pour éviter les deadlocks, vérifiée par deux commandes concurrentes sur une seule unité. J'ai aussi dû reprendre la logique de prix pour qu'il soit toujours calculé côté serveur, et modéliser un graphe de transitions de statuts avec libération du stock à l'annulation. Côté qualité, la mise en place des 104 tests sur SQLite et de la CI (lint, couverture, Bandit, pip-audit) a transformé un prototype en projet vérifiable.",
+    "en": "The real challenge was the business core: making sure an order can never oversell stock. The solution relies on a transaction and a row lock (SELECT ... FOR UPDATE) with a deterministic lock order to avoid deadlocks, verified by two concurrent orders on a single unit. I also had to rework pricing so it is always computed server-side, and model an explicit order status graph with stock release on cancellation. On the quality side, building the 104-test suite on SQLite and the CI pipeline (lint, coverage, Bandit, pip-audit) turned a prototype into a verifiable project."
+  },
+  "metrics": {
+    "fr": [
+      { "value": "104", "label": "tests automatisés" },
+      { "value": "86 %", "label": "couverture de code" },
+      { "value": "4", "label": "rôles RBAC" }
+    ],
+    "en": [
+      { "value": "104", "label": "automated tests" },
+      { "value": "86%", "label": "code coverage" },
+      { "value": "4", "label": "RBAC roles" }
+    ]
   },
   "tier": "primary",
   "order": 1,

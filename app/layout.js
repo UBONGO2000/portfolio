@@ -12,13 +12,13 @@ const ovo = Ovo({
 });
 
 export const metadata = {
-  title: "Georges NTCHANGA - Développeur Web & Mobile",
-  description: "Étudiant en Bachelor Développeur Web & Mobile à l'IPI Toulouse. Spécialisé en React, Angular, Spring Boot. Découvrez mon portfolio et mes projets.",
-  keywords: ["développeur web", "développeur mobile", "portfolio", "React", "Angular", "Spring Boot", "JavaScript", "IPI Toulouse"],
+  title: "Georges NTCHANGA - Développeur Logiciel",
+  description: "Étudiant en Master Développeur Logiciel à IGENSIA TECH (anciennement IPI) de Toulouse. Spécialisé en Java/Spring Boot, Python/FastAPI et Angular. Découvrez mon portfolio et mes projets.",
+  keywords: ["développeur logiciel", "portfolio", "Java", "Spring Boot", "Python", "FastAPI", "Angular", "React", "IGENSIA TECH", "Toulouse"],
   author: "Georges NTCHANGA",
   openGraph: {
-    title: "Georges NTCHANGA - Développeur Web & Mobile",
-    description: "Étudiant en Bachelor Développeur Web & Mobile à l'IPI Toulouse. Spécialisé en React, Angular, Spring Boot.",
+    title: "Georges NTCHANGA - Développeur Logiciel",
+    description: "Étudiant en Master Développeur Logiciel à IGENSIA TECH (anciennement IPI) de Toulouse. Spécialisé en Java/Spring Boot, Python/FastAPI et Angular.",
     type: "website",
     locale: "fr_FR",
   },

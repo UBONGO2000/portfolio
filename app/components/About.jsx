@@ -119,19 +119,26 @@ const About = () => {
 
                     <h3 className='mt-10 mb-10 text-center text-xl sm:text-2xl font-bold font-Ovo'>{t.about.education}</h3>
 
-                    <div className='justify-center grid grid-cols-1 gap-4 md:grid-cols-2 md:justify-center md:items-center text-center'>
+                    <div className='flex flex-wrap justify-center items-stretch gap-4 text-center'>
 
-                        <div className='p-5 text-lg sm:text-2xl'>
+                        <div className='p-5 text-lg sm:text-2xl flex-1 min-w-[220px] max-w-xs'>
                             <h4> 🏫  {t.about.university}</h4>
-                            <p >{t.about.bachelorMath}</p>
+                            <p>{t.about.bachelorMath}</p>
                             <p>{t.about.years}</p>
                         </div>
 
 
-                        <div className='p-5 text-lg sm:text-2xl'>
-                            <h4 > 🏫  {t.about.ipi}</h4>
+                        <div className='p-5 text-lg sm:text-2xl flex-1 min-w-[220px] max-w-xs'>
+                            <h4> 🏫  {t.about.ipi}</h4>
                             <p>{t.about.webDev}</p>
-                            <p>{t.about.present}</p>
+                            <p>{t.about.bachelorYears}</p>
+                        </div>
+
+
+                        <div className='p-5 text-lg sm:text-2xl flex-1 min-w-[220px] max-w-xs'>
+                            <h4> 🏫  {t.about.igensia}</h4>
+                            <p>{t.about.master}</p>
+                            <p>{t.about.masterYears}</p>
                         </div>
 
 
